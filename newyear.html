@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year Shivani</title>
+<meta name="claude:search" content="A tap-to-reveal New Year greeting card for Shivani. Tap the night sky to launch fireworks and show the wish over moonlit hills.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:linear-gradient(#0b1145,#3b1f6b 55%,#c2517f 85%,#ffb27a);font-family:Poppins,sans-serif;color:#fff;text-align:center;cursor:pointer}
+canvas,svg{position:fixed;left:0;width:100%}
+canvas{top:0;height:100%;z-index:1}
+svg{bottom:0;height:28%}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 20px;box-sizing:border-box}
+button{font:600 1.1rem Poppins,sans-serif;background:#ffd66b;color:#2a1250;border:0;border-radius:40px;padding:16px 30px;box-shadow:0 0 30px #ffd66b99}
+#wish{display:none;text-shadow:0 2px 16px #0009}
+#wish p{margin:0;font-size:1.3rem}
+h1{font:400 clamp(3rem,15vw,7rem)/1.15 "Great Vibes",cursive;margin:8px 0;color:#ffe6a3}
+.on button{display:none}.on button.o{display:block;margin:8px auto;padding:12px 26px}#e{font-size:4.5rem}#wish a{display:inline-block;margin-top:14px;color:#ffe6a3;font-weight:600}#wish small{display:block;margin-top:24px;opacity:.85}.on #wish{display:block;animation:in 1.2s ease both}
+@keyframes in{from{opacity:0;transform:scale(.7)}}
+</style></head><body>
+<canvas></canvas>
+<svg viewBox="0 0 400 100" preserveAspectRatio="none"><path fill="#4a2366" d="M0 60Q80 10 170 55T400 35V100H0Z"/><path fill="#1c0f3d" d="M0 85Q110 45 230 80T400 70V100H0Z"/></svg>
+<main>
+<button>Yahan tap karo 🎁</button>
+<div id="wish" aria-live="polite"><div id="s"></div><small>Aage ke liye tap karo</small></div>
+</main>
+<script>
+const c=document.querySelector('canvas'),x=c.getContext('2d');
+let W,H,P=[],timer;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+const stars=Array.from({length:90},()=>[Math.random(),Math.random()*.7,Math.random()*1.6]);
+function boom(a,b){const h=Math.random()*360;for(let i=0;i<70;i++){const t=Math.random()*6.283,s=Math.random()*4+1;P.push({x:a,y:b,u:Math.cos(t)*s,v:Math.sin(t)*s,l:1,h})}}
+const rnd=()=>boom(W*(.15+Math.random()*.7),H*(.1+Math.random()*.35));
+function draw(){x.clearRect(0,0,W,H);x.fillStyle='#fff';stars.forEach(s=>x.fillRect(s[0]*W,s[1]*H,s[2],s[2]));
+x.fillStyle='#fff3c4';x.beginPath();x.arc(W*.82,H*.12,26,0,7);x.fill();
+P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.04;p.u*=.98;p.l-=.012;x.fillStyle=`hsla(${p.h},100%,70%,${p.l})`;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+requestAnimationFrame(draw)}
+draw();
+const S=[['🎆','Shivani','Happy New Year 2027'],['🐼','Panda hugs','Ye panda tumhare liye dher saari jhappi laya hai'],['🏔️','Nature jaisi','Pahadon jitna sukoon aur phoolon jitni muskaan mile 🌸'],['👑','Queen of Smiles','Queen of Tears pasand hai, par 2027 mein aansoo sirf khushi wale hon'],['🏏','Chase mode on','Virat Kohli ki tarah har goal poore josh se chase karo'],['🎵','Ishaaron mein','Tumhara fav song, ek tap door','<a href="https://www.youtube.com/results?search_query=isharon+isharon+mein+song" target="_blank" rel="noopener">Gaana suno ▶</a>'],['🌟','Himmat wali','Jo beet gaya, wo kahani ka ek chapter tha. Agla chapter tum likhogi, aur wo bhi kamaal ka ho sakta hai'],['💻','Nayi udaan','Ab B.Tech CSE tumhara maidan hai. Roz thoda code, thoda seekhna, aur apni sehat ka dhyan. Comparison nahi, bas kal se behtar'],['🏡','Proud moment','Ek din Mummy, Papa aur Behen garv se kahenge: ye hamari Shivani hai. Tum kar sakti ho 💪'],['🐼✨','Happy New Year','Shivani, ye saal tumhara ho 💛']];
+let n=0;
+document.body.onclick=e=>{if(e.target.closest('a'))return;const[i,t,m,l='']=S[n++%S.length],w=document.querySelector('#wish');document.querySelector('#s').innerHTML=`<div id="e">${i}</div><h1>${t}</h1><p>${m}</p>${l}`;w.style.animation='none';w.offsetWidth;w.style.animation='';document.body.classList.add('on');boom(e.clientX||W/2,e.clientY||H/3);
+if(!timer&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(rnd,800)};
+const Q=[0,['Jhappi kaun dega? Sahi dost chuno',['🐨','🐼','🐻'],1],['Tumhe kya sukoon deta hai?',['🏙️','🏔️','🛍️'],1],['Tumhara fav K-drama?',['Goblin','Queen of Tears','Vincenzo'],1],['Tumhara fav celebrity?',['Rohit Sharma','MS Dhoni','Virat Kohli'],2],['Tumhara fav gaana?',['Isharon Isharon Mein','Tum Hi Ho','Kesariya'],0],['2027 mein tumhari superpower kya hogi?',['Tension','Himmat','Aalas'],1],['Ab tumhara maidan?',['BBA','B.Com','B.Tech CSE'],2],['Tum par sabse zyada proud kaun hoga?',['Padosi','Mummy, Papa aur Behen','Rishtedaar'],1]];
+const go=document.body.onclick,$=s=>document.querySelector(s);let ok=0,busy=0;
+document.body.onclick=e=>{if(e.target.closest('a,.o')||busy)return;const q=Q[n%S.length];if(q&&!ok){busy=1;document.body.classList.add('on');$('small').hidden=true;$('#s').innerHTML=`<p>🔒 Level ${n%S.length}</p><p>${q[0]}</p>`+q[1].map((o,k)=>`<button class="o" onclick="pick(${k})">${o}</button>`).join('')+'<p id="h"></p>';return}ok=0;$('small').hidden=false;go(e)};
+function pick(k){if(k===Q[n%S.length][2]){ok=1;busy=0;document.body.onclick({target:document.body,clientX:W/2,clientY:H/3})}else $('#h').textContent='Oops! Phir se socho 🙈'}
+</script></body></html>
